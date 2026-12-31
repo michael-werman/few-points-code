@@ -1,4 +1,4 @@
-"""Figures 2, 3 and 4 of the paper (the others are TikZ in the paper). Which shapes fit a view is
+"""Figures 2, 3 and 5 of the paper (the others are TikZ in the paper). Which shapes fit a view is
 computed by solving Grunert's equations directly, not with the theorems of the paper."""
 import numpy as np, matplotlib
 matplotlib.use('Agg')
@@ -38,10 +38,10 @@ def frame(ax, name=True):
     ax.fill(*V.T, fc='none', ec=INK, lw=1, zorder=5); ax.set_aspect('equal'); ax.axis('off')
     if name:
         for p, l, ha, va in zip(V, ('1', '2', '3'), ('right', 'left', 'center'), ('top', 'top', 'bottom')):
-            ax.text(*p, rf'$A_{l}=180^\circ$', ha=ha, va=va, fontsize=9)
+            ax.text(*p, rf'$A_{l}=180^\circ$', ha=ha, va=va, fontsize=9.5)
 def wall(ax, k, a):
     i, j = [m for m in range(3) if m != k]; a = a / 180
-    p, q = a * V[k] + (1 - a) * V[i], a * V[k] + (1 - a) * V[j]; ax.plot(*zip(p, q), color=INK, lw=.8, zorder=4)
+    p, q = a * V[k] + (1 - a) * V[i], a * V[k] + (1 - a) * V[j]; ax.plot(*zip(p, q), color=INK, lw=1.1, zorder=4)
 
 fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw=dict(wspace=.62))
 for ax, th in zip(axs, ((50, 45, 35), (100, 80, 70))):
@@ -61,8 +61,8 @@ for ax, th in zip(axs, ((50, 45, 35), (100, 80, 70))):
         q = inside & (D == np.array(p)).all(-1)
         if q.sum() > 1500:
             lab = ','.join(str(i + 1) for i in range(3) if p[i]); lab = r'$\{%s\}$' % lab if lab else r'$\emptyset$'
-            ax.text(X[q].mean(), Y[q].mean(), lab, ha='center', va='center', fontsize=9.5 if q.sum() > 12000 else 7, zorder=6)
-    frame(ax); ax.set_title(r'$\theta=(%d^\circ,%d^\circ,%d^\circ)$' % th, fontsize=10, y=1.09)
+            ax.text(X[q].mean(), Y[q].mean(), lab, ha='center', va='center', fontsize=9.5 if q.sum() > 12000 else 7.5, zorder=6)
+    frame(ax); ax.set_title(r'$\theta=(%d^\circ,%d^\circ,%d^\circ)$' % th, fontsize=10.5, y=1.1)
 fig.savefig('fig_deficits.pdf', bbox_inches='tight'); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(3.6, 3.1)); al = np.ones(X.shape, bool)
@@ -73,12 +73,12 @@ print('shapes that fit all three views:', int(al.sum()))
 ax.legend(handles=[Patch(fc=c, ec=c, alpha=.4, label=f'fits view {i}') for i, c in enumerate((BLUE, RED, GREEN), 1)], loc='upper left', bbox_to_anchor=(.74, 1.0), fontsize=8.5, frameon=False)
 frame(ax); fig.savefig('fig_sharp.pdf', bbox_inches='tight'); plt.close(fig)
 
-fig, ax = plt.subplots(figsize=(6.6, 2.1)); f = np.geomspace(.3, 60, 800)
+fig, ax = plt.subplots(figsize=(6.6, 2.4)); f = np.geomspace(.3, 60, 800)
 for m, col in enumerate((BLUE, ORANGE, GREEN)):
     g = f / 4 ** m; ax.plot(f, 3 * np.degrees(np.arccos((g * g + 1 / 3) / (g * g + 5 / 3))), color=col, lw=1.4)
     ax.axvspan(4 ** m, 4 ** m * np.sqrt(2), color=col, alpha=.22, lw=0); ax.text(4 ** m * 2 ** .25, 318, f'group {m}', ha='center', color=col, fontsize=9)
 ax.axhline(180, color=INK, lw=.7, ls='--'); ax.plot([.5, 3, 12, 48], [180] * 4, 'o', color=INK, ms=5, zorder=5)
 ax.set_xscale('log'); ax.set_xlim(.3, 60); ax.set_ylim(0, 310); ax.set_yticks([0, 90, 180, 270]); ax.set_xticks([.5, 1, 3, 4, 12, 16, 48]); ax.minorticks_off()
-ax.set_xticklabels(['0.5', '1', '3', '4', '12', '16', '48']); ax.set_xlabel('common focal length $f$'); ax.set_ylabel(r'$3\gamma$ (degrees)')
+ax.set_xticklabels(['0.5', '1', '3', '4', '12', '16', '48']); ax.set_xlabel('common focal length $f$ (logarithmic scale)'); ax.set_ylabel(r'angle sum $3\gamma$ (degrees)')
 for s_ in ('top', 'right'): ax.spines[s_].set_visible(False)
 fig.savefig('fig_gaps.pdf', bbox_inches='tight')
