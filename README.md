@@ -27,7 +27,7 @@ This takes about one minute. `random_views.py` is separate and takes about 15 mi
 | `proposition_3a.py` | the construction for Proposition 3(a) |
 | `examples.py` | the example in Section 5.2 (lines through the principal point): the signs, and the inequality in its proof |
 | `random_views.py` | the table in the introduction: how often random views of three points are impossible |
-| `make_figures.py` | Figures 2, 4 and 6 (copies are in `figures/`) |
+| `make_figures.py` | Figures 2, 5 and 7 (copies are in `figures/`) |
 
 `theorems_1_2_ties.py` reports 9 mismatches among 30,000 cases. These are rounding errors of the solver
 close to a vertex.
