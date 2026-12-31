@@ -43,7 +43,7 @@ def wall(ax, k, a):
     i, j = [m for m in range(3) if m != k]; a = a / 180
     p, q = a * V[k] + (1 - a) * V[i], a * V[k] + (1 - a) * V[j]; ax.plot(*zip(p, q), color=INK, lw=1.1, zorder=4)
 
-fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw=dict(wspace=.62))
+fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.6), gridspec_kw=dict(wspace=.5))
 for ax, th in zip(axs, ((50, 45, 35), (100, 80, 70))):
     m = region(th); D = AA < np.radians(th); N = D.sum(-1)
     ok = np.where(inside, 1., np.nan)
@@ -57,12 +57,16 @@ for ax, th in zip(axs, ((50, 45, 35), (100, 80, 70))):
     Bx, By = B @ V[:, 0], B @ V[:, 1]; ix = np.clip((Bx*n).astype(int), 0, n-1), np.clip((By/(np.sqrt(3)/2)*n).astype(int), 0, n-1); g = B.min(1) > .01
     print('   random triangles on the rays that fall on a cell marked as not fitting: %.4f' % (m[ix[1], ix[0]][g] == 0).mean(), ' N=2 share %.4f' % ((B*180 < th).sum(1) == 2).mean())
     for k in range(3): wall(ax, k, th[k])
+    # names of the lines, one outside each side of the triangle
+    for k, i, dx, ha, va in ((0, 1, (0, -.03), 'center', 'top'), (1, 2, (.03, 0), 'left', 'center'), (2, 0, (-.03, 0), 'right', 'center')):
+        e = th[k] / 180 * V[k] + (1 - th[k] / 180) * V[i]; ax.text(e[0] + dx[0], e[1] + dx[1], r'$A_%d=\theta_%d$' % (k + 1, k + 1), ha=ha, va=va, fontsize=9.5)
     for p in {tuple(q) for q in D[inside][::53]}:
         q = inside & (D == np.array(p)).all(-1)
-        if q.sum() > 1500:
-            lab = ','.join(str(i + 1) for i in range(3) if p[i]); lab = r'$\{%s\}$' % lab if lab else r'$\emptyset$'
-            ax.text(X[q].mean(), Y[q].mean(), lab, ha='center', va='center', fontsize=9.5 if q.sum() > 12000 else 7.5, zorder=6)
+        if q.sum() > 400:
+            w = q & ~((m > 0) & (N == 2)); w = w if w.sum() > 400 else q     # the number N, in the part that is not orange
+            ax.text(X[w].mean(), Y[w].mean(), '$%d$' % sum(p), ha='center', va='center', fontsize=13 if q.sum() > 12000 else 9, zorder=6)
     frame(ax); ax.set_title(r'$\theta=(%d^\circ,%d^\circ,%d^\circ)$' % th, fontsize=10.5, y=1.1)
+fig.legend(handles=[Patch(fc='#c3d8ef', ec=INK, lw=.5, label=r'$N\neq2$: fits'), Patch(fc='white', ec=INK, lw=.5, label='$N=2$: does not fit'), Patch(fc='#f5cda6', ec=INK, lw=.5, label='$N=2$: fits')], loc='lower center', ncol=3, frameon=False, fontsize=10, bbox_to_anchor=(.5, .03))
 fig.savefig('fig_deficits.pdf', bbox_inches='tight'); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(3.6, 3.1)); al = np.ones(X.shape, bool)
