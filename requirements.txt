@@ -3,3 +3,4 @@ scipy
 sympy
 mpmath
 matplotlib
+shapely>=2.1

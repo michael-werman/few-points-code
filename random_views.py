@@ -1,6 +1,7 @@
-"""Table in the introduction: how often are random calibrated views of three points impossible? (takes about 15 minutes)"""
-# how often are V random calibrated views of three points infeasible? (Theorem 3(a) first, then a search over shapes with refinement)
+"""Table in the introduction: how often are random calibrated views of three points impossible? (about 15 minutes)
+Every case is decided by Theorem 3(a) or by the test in exact_test.py."""
 import numpy as np
+from exact_test import decide
 rng=np.random.default_rng(4); D=np.pi/180
 def fits(A,t):
     """A (m,3), one triple t: does shape A have a position? solve quartic in x=d2/d1 (vectorised through numpy roots)"""
@@ -17,37 +18,24 @@ def fits(A,t):
     M=np.zeros((m,4,4)); M[:,1,0]=M[:,2,1]=M[:,3,2]=1; M[:,:,3]=-(R[:4]/lead).T
     x=np.linalg.eigvals(M); X=x.T; n=p02[0]+p02[1]*X+p02[2]*X**2; d=p12[0]+p12[1]*X; y=-n/d
     return ((abs(X.imag)<1e-6*(1+abs(X)))&(X.real>1e-9)&(y.real>1e-9)&(abs(y.imag)<1e-6*(1+abs(y)))).any(0)
-def shapes(n): return rng.dirichlet([1,1,1],n)*np.pi
-G=shapes(6000)
-def feasible(T):
-    M=T.max(0); mu=T.min(0)
-    if mu.sum()>np.pi or min(M[0]+M[1],M[0]+M[2],M[1]+M[2])<np.pi: return True
-    # signed count: N!=2 in every view
-    N=(T[:,None,:]>G[None]).sum(2)
-    if (N!=2).all(0).any(): return True
-    ok=np.ones(len(G),bool); cnt=np.zeros(len(G),int)
-    for t in T: f=fits(G,t); cnt+=f
-    if (cnt==len(T)).any(): return True
-    best=G[np.argsort(-cnt)[:40]]                         # refine near the best shapes
-    for s in (.05,.02,.006):
-        P=np.abs(np.repeat(best,50,0)+s*rng.normal(size=(2000,3))); P=P/P.sum(1)[:,None]*np.pi; c=np.zeros(len(P),int)
-        for t in T: c+=fits(P,t)
-        if (c==len(T)).any(): return True
-        best=P[np.argsort(-c)[:40]]
-    return False
 def angles(u): u=u/np.linalg.norm(u,axis=1)[:,None]; return np.arccos(np.clip([u[1]@u[2],u[0]@u[2],u[0]@u[1]],-1,1))
 def view(kind):
     while 1:
         # uniform directions in a cone of the given opening angle
         z=rng.uniform(np.cos(kind/2*D),1,3); p=rng.uniform(0,2*np.pi,3); r=np.sqrt(1-z*z); u=np.c_[r*np.cos(p),r*np.sin(p),z]
         if abs(np.linalg.det(u/np.linalg.norm(u,axis=1)[:,None]))>1e-3: return angles(u)
+def possible(T):
+    """1: the views T come from a scene, 0: they do not, -1: undecided"""
+    M=T.max(0); mu=T.min(0)
+    if mu.sum()>np.pi or min(M[0]+M[1],M[0]+M[2],M[1]+M[2])<np.pi: return 1        # Theorem 3(a)
+    return decide(T)[0]
 TRIALS=2000
 def cell(kv):                        # one entry of the table, with its own random numbers
     global rng
     kind,V=kv; rng=np.random.default_rng(1000*kind+V)
-    return sum(not feasible(np.array([view(kind) for _ in range(V)])) for _ in range(TRIALS))
+    return np.bincount([possible(np.array([view(kind) for _ in range(V)]))+1 for _ in range(TRIALS)],minlength=3)
 if __name__=='__main__':
     from multiprocessing import Pool
     cells=[(k,V) for k in (180,150,120,90) for V in (10,5,3)]
     with Pool() as p:
-        for c,b in zip(cells,p.imap(cell,cells)): print('opening angle %d, %2d views: %4d of %d impossible = %.2f %%'%(*c,b,TRIALS,100*b/TRIALS),flush=True)
+        for c,(u,n,y) in zip(cells,p.imap(cell,cells)): print('opening angle %d, %2d views: %4d of %d impossible = %.2f %%, undecided %d'%(*c,n,TRIALS,100*n/TRIALS,u),flush=True)
