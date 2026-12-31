@@ -16,7 +16,7 @@ This takes about two minutes. `random_views.py` is separate and takes about 15 m
 
 | File | What it checks |
 |---|---|
-| `grunert.py` | shared functions: Grunert's equations, camera positions, F_k, Delta |
+| `grunert.py` | shared functions: Grunert's equations, viewpoints (called positions in the code), F_k, Delta |
 | `theorems_1_2_ties.py` | Theorems 1 and 2 and Lemma 2 for acute triangles with ties |
 | `quoted_numbers.py` | the numbers quoted in the paper, and Theorem 2 on random triangles |
 | `rieck_conjecture.py` | Rieck's Conjecture 1, as printed and corrected, against exact counts |
@@ -30,5 +30,5 @@ This takes about two minutes. `random_views.py` is separate and takes about 15 m
 | `random_views.py` | the table in the introduction: how often random views of three points are impossible |
 | `make_figures.py` | Figures 2, 5 and 7 (copies are in `figures/`) |
 
-`theorems_1_2_ties.py` reports 9 mismatches among 30,000 cases. These are rounding errors of the solver
+`theorems_1_2_ties.py` reports 9 mismatches among 30,000 cases. These are rounding errors of the solver in double precision (the cases agree with the theorems at 40 digits). They are
 close to a vertex.

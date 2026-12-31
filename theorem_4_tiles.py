@@ -1,4 +1,4 @@
-"""Theorem 4: the construction in its proof. For m steps: no shape fits all views, and without step v the shape of the proof fits all others."""
+"""Theorem 4: the construction in its proof. For m tiles: no shape fits all views, and without tile v the shape of the proof fits all others."""
 import numpy as np
 from random_views import fits
 D=np.pi/180
@@ -18,4 +18,4 @@ for m in (1,2,3,5,10):
         for v in range(1,m+1):
             d=.1; x=np.array([[v-d,m+1-v-d,2*d]]); f=[bool(fit1((a-x*t)*D,np.array(g)*D)[0]) for g in F]
             good+=[i for i,b in enumerate(f) if not b]==[2+v]
-        print(f'm={m:2d} t={t:.3f}: shapes that fit all views: {int(ok.sum())} of {len(G)};  steps v whose shape is excluded by step v only: {good} of {m}')
+        print(f'm={m:2d} t={t:.3f}: shapes that fit all views: {int(ok.sum())} of {len(G)};  tiles v whose shape is excluded by tile v only: {good} of {m}')

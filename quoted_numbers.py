@@ -1,5 +1,5 @@
 """Numbers quoted in the paper: Delta in the proof of Theorem 4, the obtuse examples after Theorem 2, and Theorem 2 on random triangles
-(here in an earlier form that also covers some obtuse triangles)."""
+(the random test uses an earlier form of the table, which agrees with Theorem 2 for acute triangles and also covers some obtuse ones; the paper claims only the acute case)."""
 import numpy as np, sympy as sp
 def Delta(A, th, side1=False):
     A, th = np.radians(A), np.radians(th); c = 2*np.sin(A); c = c/c[0] if side1 else c; c2 = c**2; C = np.cos(th)

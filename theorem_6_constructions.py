@@ -1,4 +1,4 @@
-"""Theorem 6: the constructions in Sections 5.3 and 5.4 (scenes in a plane, Lemma 4, cases 2 and 4 of (c), tetrahedra in (b)(i)),
+"""Theorem 6: the constructions in Sections 5.3 to 5.5 (Lemma 4; scenes in a plane and tetrahedra for (b); cases 2 and 4 of (c)),
 every camera rebuilt from its three affine functions and tested."""
 import numpy as np
 rng=np.random.default_rng(8); E=np.eye(3)
