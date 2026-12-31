@@ -1,4 +1,4 @@
-"""Figures 2, 3 and 5 of the paper (the others are TikZ in the paper). Which shapes fit a view is
+"""Figures 2, 4 and 6 of the paper (the others are TikZ in the paper). Which shapes fit a view is
 computed by solving Grunert's equations directly, not with the theorems of the paper."""
 import numpy as np, matplotlib
 matplotlib.use('Agg')
