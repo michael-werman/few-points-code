@@ -69,12 +69,25 @@ for ax, th in zip(axs, ((50, 45, 35), (100, 80, 70))):
 fig.legend(handles=[Patch(fc='#c3d8ef', ec=INK, lw=.5, label=r'$N\neq2$: fits'), Patch(fc='white', ec=INK, lw=.5, label='$N=2$: does not fit'), Patch(fc='#f5cda6', ec=INK, lw=.5, label='$N=2$: fits')], loc='lower center', ncol=3, frameon=False, fontsize=10, bbox_to_anchor=(.5, .03))
 fig.savefig('fig_deficits.pdf', bbox_inches='tight'); plt.close(fig)
 
-fig, ax = plt.subplots(figsize=(3.6, 3.1)); al = np.ones(X.shape, bool)
-for th, col in zip(((50, 90, 90), (90, 50, 90), (90, 90, 50)), (BLUE, RED, GREEN)):
-    m = region(np.array(th) + np.array([1e-4, 2.3e-4, -1.7e-4])); al &= m > 0
-    ax.contourf(X, Y, m, levels=[.5, 1.5], colors=[col], alpha=.28); ax.contour(X, Y, m, levels=[.5], colors=[col], linewidths=.9)
-print('shapes that fit all three views:', int(al.sum()))
-ax.legend(handles=[Patch(fc=c, ec=c, alpha=.4, label=f'fits view {i}') for i, c in enumerate((BLUE, RED, GREEN), 1)], loc='upper left', bbox_to_anchor=(.74, 1.0), fontsize=8.5, frameon=False)
+from scipy import ndimage
+fig, ax = plt.subplots(figsize=(4.6, 3.9)); fit3 = []
+for th in ((50, 90, 90), (90, 50, 90), (90, 90, 50)):
+    fit3.append(region(np.array(th) + np.array([1e-4, 2.3e-4, -1.7e-4])) > 0)
+fit3 = np.array(fit3); cnt = fit3.sum(0)
+print('shapes that fit all three views:', int((cnt == 3).sum()))
+ax.contourf(X, Y, (cnt >= 1).astype(float), levels=[.5, 1.5], colors=['#c3d8ef']); ax.contourf(X, Y, (cnt == 2).astype(float), levels=[.5, 1.5], colors=['#5b8fc9'])
+for m in fit3: ax.contour(X, Y, m.astype(float), levels=[.5], colors=[INK], linewidths=.7)
+for p in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1)):       # the views that a region fits
+    lab, k = ndimage.label((fit3 == np.array(p, bool)[:, None, None]).all(0))
+    for i in range(1, k + 1):
+        q = lab == i
+        if q.sum() < 1200: continue
+        d = ndimage.distance_transform_edt(np.pad(q, 1))[1:-1, 1:-1]; c = np.unravel_index(d.argmax(), d.shape)
+        if sum(p) == 1: ax.text(X[c], Y[c], str(p.index(1) + 1), ha='center', va='center', fontsize=13, zorder=6)
+        else:                                                                       # the name of a pair stands in the white corner next to it
+            t = {(1, 1, 0): (.5, .66), (1, 0, 1): (.83, .085), (0, 1, 1): (.17, .085)}[p]
+            ax.annotate(' and '.join(str(j + 1) for j in range(3) if p[j]), (X[c], Y[c]), t, ha='center', va='center', fontsize=11, zorder=7, arrowprops=dict(arrowstyle='-|>', color=INK, lw=.8, shrinkA=1, shrinkB=0))
+fig.legend(handles=[Patch(fc='white', ec=INK, lw=.5, label='fits no view'), Patch(fc='#c3d8ef', ec=INK, lw=.5, label='fits one view'), Patch(fc='#5b8fc9', ec=INK, lw=.5, label='fits two views')], loc='lower center', ncol=3, frameon=False, fontsize=9.5, bbox_to_anchor=(.5, .0))
 frame(ax); fig.savefig('fig_sharp.pdf', bbox_inches='tight'); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(6.6, 2.4)); f = np.geomspace(.3, 60, 800)
