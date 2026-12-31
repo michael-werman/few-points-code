@@ -10,7 +10,7 @@ pip install -r requirements.txt
 sh run_all.sh
 ```
 
-This takes about one minute. `random_views.py` is separate and takes about 15 minutes.
+This takes about two minutes. `random_views.py` is separate and takes about 15 minutes.
 
 ## Files
 
@@ -20,6 +20,7 @@ This takes about one minute. `random_views.py` is separate and takes about 15 mi
 | `theorems_1_2_ties.py` | Theorems 1 and 2 and Lemma 2 for acute triangles with ties |
 | `quoted_numbers.py` | the numbers quoted in the paper, and Theorem 2 on random triangles |
 | `rieck_conjecture.py` | Rieck's Conjecture 1, as printed and corrected, against exact counts |
+| `theorem_4_tiles.py` | the construction in the proof of Theorem 4 |
 | `proposition_2_groups.py` | Proposition 2: groups of at most four views |
 | `theorem_6_constructions.py` | the constructions for Theorem 6(b) and 6(c), cases 2 and 4 |
 | `theorem_6c_front_top.py` | Theorem 6(c), case 1 (front view and top view); also Theorems 1(c) and 6(a) |
