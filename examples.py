@@ -16,7 +16,7 @@ for _ in range(200000):          # for random gradients the three equations X'.T
     worst=min(worst,abs((q@w)@((q*x)@w))/(3*q[k]**2*n[k]**2))
 print('smallest |X.T|/(3 q^2 |w|^2) for the longest vector:',round(worst,4),'(bound in the proof: 0.4375)')
 mp.mp.dps=60
-s1=[mp.mpf(a) for a in (-1,1,2,3)]; s2=[mp.mpf(a) for a in (2,-1,.5,3)]; s3=[mp.mpf(a) for a in (1,2,-1,3)]; z=[mp.mpf('2.1')*a-b for a,b in zip(s1,s2)]; b=[0,1,0,0]
+s1=[mp.mpf(a) for a in (-1,1,4,5)]; s2=[mp.mpf(a) for a in (2,-1,1,4)]; s3=[mp.mpf(a) for a in (1,2,-1,3)]; z=[a-b for a,b in zip(s1,s2)]; b=[0,1,0,0]
 def dot(a,b): return sum(x*y for x,y in zip(a,b))
 def cross(a,b): return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 def nrm(a): return mp.sqrt(dot(a,a))
@@ -28,12 +28,12 @@ def err(P,X,Y,T,c,goal):
     return e,dep>0
 for h in (1e-1,1e-2,1e-3):
     h=mp.mpf(h); de=h**4; P=[[de*a,de*h*bb,zz] for a,bb,zz in zip(s1,b,z)]; out=[]
-    for X,g in (([1/de,mp.mpf(0),mp.mpf(0)],s1),([mp.mpf('2.1')/de,mp.mpf(0),mp.mpf(-1)],s2)):
+    for X,g in (([1/de,mp.mpf(0),mp.mpf(0)],s1),([1/de,mp.mpf(0),mp.mpf(-1)],s2)):
         u=cross(X,[0,1,0]); u=[a/nrm(u) for a in u]; T=[h*a for a in u]; Y=[mp.mpf(0),nrm(X),mp.mpf(0)]
         if mp.det(mp.matrix([X,Y,T]))<0: Y=[-a for a in Y]
         out.append(err(P,X,Y,T,(1,0,0),g))
-    # third view as in the proof of (a): cut z0 between 3.3 (point 4) and 3.7 (point 3)
-    y=[[a,h*bb] for a,bb in zip(s1,b)]; z0=mp.mpf('3.5'); sg=-1  # z-z0 has the sign of -s''
+    # third view as in the proof of (a): cut z0 between 2 (point 2) and 3 (point 3)
+    y=[[a,h*bb] for a,bb in zip(s1,b)]; z0=mp.mpf('2.5'); sg=-1  # z-z0 has the sign of -s''
     M1=mp.matrix([[y[i][0],y[i][1],z[i],1] for i in range(4)]); G=lambda v: list(mp.lu_solve(M1,mp.matrix(v)))
     base=[sg*(z[i]-z0) for i in range(4)]; g0=G([base[i]/s3[i] for i in range(4)]); u=g0[:2]; ze=-sg*g0[2]/dot(u,u)
     for _ in range(60):
