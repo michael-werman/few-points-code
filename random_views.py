@@ -38,12 +38,16 @@ def feasible(T):
 def angles(u): u=u/np.linalg.norm(u,axis=1)[:,None]; return np.arccos(np.clip([u[1]@u[2],u[0]@u[2],u[0]@u[1]],-1,1))
 def view(kind):
     while 1:
-        if kind=='sphere': u=rng.normal(size=(3,3))
-        else:                    # uniform directions in a cone of the given opening angle
-            z=rng.uniform(np.cos(kind/2*D),1,3); p=rng.uniform(0,2*np.pi,3); r=np.sqrt(1-z*z); u=np.c_[r*np.cos(p),r*np.sin(p),z]
+        # uniform directions in a cone of the given opening angle
+        z=rng.uniform(np.cos(kind/2*D),1,3); p=rng.uniform(0,2*np.pi,3); r=np.sqrt(1-z*z); u=np.c_[r*np.cos(p),r*np.sin(p),z]
         if abs(np.linalg.det(u/np.linalg.norm(u,axis=1)[:,None]))>1e-3: return angles(u)
-for kind in (90,120,150,180,'sphere'):
-    out=[]
-    for V in (3,5,10):
-        n=1500 if V<10 else 700; bad=sum(not feasible(np.array([view(kind) for _ in range(V)])) for _ in range(n)); out.append((V,n,round(100*bad/n,1)))
-    print('field of view',kind,'(views, trials, % infeasible):',out,flush=True)
+TRIALS=2000
+def cell(kv):                        # one entry of the table, with its own random numbers
+    global rng
+    kind,V=kv; rng=np.random.default_rng(1000*kind+V)
+    return sum(not feasible(np.array([view(kind) for _ in range(V)])) for _ in range(TRIALS))
+if __name__=='__main__':
+    from multiprocessing import Pool
+    cells=[(k,V) for k in (180,150,120,90) for V in (10,5,3)]
+    with Pool() as p:
+        for c,b in zip(cells,p.imap(cell,cells)): print('opening angle %d, %2d views: %4d of %d impossible = %.2f %%'%(*c,b,TRIALS,100*b/TRIALS),flush=True)
