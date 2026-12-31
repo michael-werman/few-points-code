@@ -25,7 +25,7 @@ This takes about one minute. `random_views.py` is separate and takes about 15 mi
 | `theorem_6c_front_top.py` | Theorem 6(c), case 1 (front view and top view); also Theorems 1(c) and 6(a) |
 | `theorem_6c_case3.py` | Theorem 6(c), case 3 (both views on a line) |
 | `proposition_3a.py` | the construction for Proposition 3(a) |
-| `examples.py` | the example on lines through the principal point, and the example after Proposition 3 |
+| `examples.py` | the example in Section 5.2 (lines through the principal point): the signs, and the inequality in its proof |
 | `random_views.py` | the table in the introduction: how often random views of three points are impossible |
 | `make_figures.py` | Figures 2, 3 and 5 (copies are in `figures/`) |
 
