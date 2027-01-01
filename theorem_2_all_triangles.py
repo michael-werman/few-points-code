@@ -1,6 +1,6 @@
 """Theorem 2 for right and obtuse triangles (A_1>=90 degrees), checked with random triangles and views.
-(a) theta_1<180-A_1: the table.  (b) theta_1>A_1: 0 or 1 viewpoint.
-(c) 180-A_1<=theta_1<A_1: if cos A_3 cos theta_2 >= cos A_2 cos theta_3, the number of viewpoints is the number of positive roots of the quartic."""
+(a) theta_1<180-A_1 or theta_1>A_1: the table.
+(b) 180-A_1<=theta_1<A_1: if cos A_3 cos theta_2 >= cos A_2 cos theta_3, the number of viewpoints is the number of positive roots of the quartic."""
 import numpy as np, mpmath as mp
 mp.mp.dps=50
 D=np.pi/180; P=np.polynomial.polynomial
@@ -35,12 +35,11 @@ if __name__=='__main__':
         if A.min()<1: continue
         c2=np.sin(A*D)**2; C=np.cos(t*D); N=int((t>A).sum()); v=viewpoints(c2,C)
         if v is None: skipped+=1; continue
-        if t[0]>A1: part='b'; e={2:0,3:1}[N]
-        elif t[0]<180-A1:
-            part='a'; F1=np.cos(A[1]*D)*C[2]+np.cos(A[2]*D)*C[1]; d=delta(c2,C)>0
-            e={0:4 if d else 2,1:3 if d else 1,2:2 if d and F1>0 else 0}[N]
+        if not 180-A1<=t[0]<=A1:
+            part='a'; k=int(np.argmax(t<A)); i,j=[m for m in range(3) if m!=k]; F=np.cos(A[i]*D)*C[j]+np.cos(A[j]*D)*C[i]; d=delta(c2,C)>0
+            e={0:4 if d else 2,1:3 if d else 1,2:2 if d and F>0 else 0,3:1}[N]
         else:
-            part='c'; swap=np.cos(A[2]*D)*C[1]<np.cos(A[1]*D)*C[2]; p=[0,2,1] if swap else [0,1,2]; e=len(positive_roots(c2[p],C[p]))
+            part='b'; swap=np.cos(A[2]*D)*C[1]<np.cos(A[1]*D)*C[2]; p=[0,2,1] if swap else [0,1,2]; e=len(positive_roots(c2[p],C[p]))
         wrong+=e!=v; seen[part,N,int(v)]=seen.get((part,N,int(v)),0)+1
     for k in sorted(seen): print('part (%s)  N=%d  viewpoints %d: %6d cases'%(*k,seen[k]))
     print('wrong:',wrong,' skipped (rounding):',skipped); assert wrong==0

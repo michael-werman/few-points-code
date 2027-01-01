@@ -25,6 +25,13 @@ def quadratic(co,y,z):
 
 def curve(co):
     """polylines of the shapes with a viewpoint on the cylinder"""
+    co=np.asarray(co,float)
+    if max(abs(co[1]),abs(co[2]))<1e-3:                     # theta_2=theta_3=90 degrees: the equation for d_1 can vanish identically
+        if abs(co[0])<1e-3: return [] if not co.any() else _curve(co)
+        return [X[:,::-1] for X in _curve(co[[1,0,2]])]     # renumber the points 1 and 2
+    return _curve(co)
+
+def _curve(co):
     # special directions phi (y=cos, z=sin): discriminant 0, or a=0, or c=0
     P=np.polynomial.polynomial; c1,c2,c3=co; Y=np.array([1.]); Z=np.array([0.,1.])     # polynomials in s=z/y
     u=np.array([1.,-c1]); w=np.array([-c1,1.])
@@ -65,7 +72,10 @@ def curve(co):
 
 def count(A,co):
     """number of viewpoints of one shape, from the quartic in x=d_2/d_1"""
-    c=np.array([np.sin(A[0]),np.sin(A[1]),np.sin(A[0]+A[1])])**2; a,b,g=co
+    c=np.array([np.sin(A[0]),np.sin(A[1]),np.sin(A[0]+A[1])])**2; co=np.asarray(co,float)
+    if not co.any(): return int(2*c.max()<c.sum())          # three right angles: 2 d_i^2=c_j^2+c_k^2-c_i^2
+    if max(abs(co[0]),abs(co[1]))<1e-3: c=c[[2,0,1]]; co=co[[2,0,1]]      # theta_1=theta_2=90 degrees: y=num/den fails; renumber the points
+    a,b,g=co
     # c3 y^2-2 c3 b y+c3-c2(1+x^2-2gx)=0 ; c3 y^2-2 c3 a x y+c3 x^2-c1(1+x^2-2gx)=0
     p1=2*c[2]*b; q=np.array([c[2]-c[1],2*g*c[1],-c[1]]); s=np.array([-c[0],2*g*c[0],c[2]-c[0]])
     P=np.polynomial.polynomial; num=P.polysub(s,q); den=np.array([-p1,2*c[2]*a])         # y=num/den
@@ -86,7 +96,7 @@ def margin(f,e):
 
 def region(th):
     """(smaller, larger) region of the shapes (A_1,A_2) that fit the view th (radians)"""
-    co=np.cos(th); t1,t2,t3=th; h=.01; L=[SIMPLEX.exterior]
+    co=np.cos(th); co[np.abs(co)<1e-15]=0; t1,t2,t3=th; h=.01; L=[SIMPLEX.exterior]
     if t1<np.pi: L.append(LineString([(t1,-h),(t1,np.pi-t1+h)]))
     L.append(LineString([(-h,t2),(np.pi-t2+h,t2)])); L.append(LineString([(-h,np.pi-t3+h),(np.pi-t3+h,-h)]))
     for X in curve(co):
