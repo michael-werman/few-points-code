@@ -1,6 +1,6 @@
 # Code for "When do images of a few points come from a real scene?"
 
-Numerical checks for the paper by Michael Werman, and the scripts for its table of random views and its figures.
+Numerical checks for the paper by Michael Werman, and the scripts for its tables of random views and its figures.
 The checks are not part of the proofs.
 
 ## Run
@@ -10,7 +10,7 @@ pip install -r requirements.txt
 sh run_all.sh
 ```
 
-This takes about two minutes. `random_views.py` is separate and takes about 15 minutes.
+This takes about two minutes. `random_views.py` (about 15 minutes) and `theorem_5_short_focal.py` (about 5 minutes) are separate.
 
 ## Files
 
@@ -18,6 +18,7 @@ This takes about two minutes. `random_views.py` is separate and takes about 15 m
 |---|---|
 | `grunert.py` | shared functions: Grunert's equations, viewpoints (called positions in the code), F_k, Delta |
 | `theorems_1_2_ties.py` | Theorems 1 and 2 and Lemma 2 for acute triangles with ties |
+| `theorem_2_all_triangles.py` | Theorem 2 for right and obtuse triangles, with the quartic of part (c) |
 | `quoted_numbers.py` | the numbers quoted in the paper, and Theorem 2 on random triangles |
 | `rieck_conjecture.py` | Rieck's Conjecture 1, as printed and corrected, against exact counts |
 | `theorem_4_tiles.py` | the construction in the proof of Theorem 4 |
@@ -29,6 +30,7 @@ This takes about two minutes. `random_views.py` is separate and takes about 15 m
 | `examples.py` | the example in Section 5.2 (lines through the principal point): the signs, and the inequality in its proof |
 | `exact_test.py` | the practical test after Proposition 1: do V calibrated views of three points come from a scene? Call `decide(T)` with V triples of angles in radians |
 | `exact_test_check.py` | check of this test against the distance equations |
+| `theorem_5_short_focal.py` | Theorem 5(c): the line test for short focal lengths against the exact test, and the table of real scenes |
 | `random_views.py` | the table in the introduction: how often random views of three points are impossible, decided with `exact_test.py` |
 | `make_figures.py` | Figures 2, 5 and 7 (copies are in `figures/`) |
 
