@@ -1,4 +1,4 @@
-"""Theorem 6: the constructions in Sections 5.3 to 5.5 (Lemma 5; scenes in a plane and tetrahedra for (b); cases 2 and 4 of (c)),
+"""Theorem 6: the constructions in Sections 5.3 to 5.5 (scenes in a plane and tetrahedra for (b); case 1 of (c) with Lemma 5),
 every camera rebuilt from its three affine functions and tested."""
 import numpy as np
 rng=np.random.default_rng(8); E=np.eye(3)
@@ -42,49 +42,35 @@ for _ in range(20000):
     b=test(P,x,X,Y,Tp,c,square=True)
     for key,v in ((('ii','line' if on else 'no line'),a),(('i','line' if on else 'no line'),b)): u=cnt.setdefault(key,[0,0]); u[0]+=1; u[1]+=bool(v)
 print('6(b) planar scenes (cases, verified):',cnt)
-# 2. Lemma 5
-def lemma4(P,x,Sp,Tp,v,e,cS,cT,r):
-    """S=Sp.P+cS, tau=Tp.P+cT on the plane z=0; t x = tau v + S e + r"""
-    es=np.array([-e[1],e[0]]); mu=v@es; a,b=np.linalg.norm(Sp),np.linalg.norm(Tp); f=np.sqrt(a*a/b/b-mu*mu); R=np.array([e,es])
-    for N in (E[2],-E[2]):
-        T=Tp-mu*b/f*N; X=Sp; Y=mu*Tp+b*f*N
-        if np.linalg.det([X,Y,T])>0: break
-    ok=test(P,x@R.T,X,Y,T,(cT,cS+r@e,mu*cT+r@es),square=True,pp=np.zeros(2)); return ok and abs(np.linalg.norm(X)/np.linalg.norm(T)-f)<1e-8*f,f
-n=bad=0
-while n<4000:                       # case 2 of 6(c)
-    x=rng.normal(size=(4,2)); B=rng.normal(size=(2,2)); w=rng.normal(size=2)
-    if n%4==0: q=rng.uniform(0,6.3); B=rng.uniform(.3,3)*np.array([[np.cos(q),-np.sin(q)],[np.sin(q),np.cos(q)]]); 
-    J=np.array([[0,-1],[1,0]]); y=x@B.T+w; found=False
-    if n%4==0: d=np.linalg.solve(B,J@w); d/=np.linalg.norm(d); s=-J@d; al=(x@s).min()-1; found=True
-    else:
-        s0=np.linalg.eigh(B.T@B)[1][:,0]
-        for ph in np.r_[np.geomspace(.3,1e-5,50),-np.geomspace(.3,1e-5,50)]:
-            s=np.cos(ph)*s0+np.sin(ph)*J@s0; al=-(w@B@J@s)/((B@s)@(B@J@s))
-            if al<(x@s).min()-.05: found=True; break
-    if not found: continue
-    e=J@s; v=al*s; h=x@s-al; g=(x-v)@e; Be=B@e; v2=B@v+w; K=2*max(np.linalg.norm(v),np.linalg.norm(v2)/np.linalg.norm(Be))+1
-    P=np.c_[g/h,K/h,0*h]; n+=1
-    o1,_=lemma4(P,x,E[0],E[1]/K,v,e,0.,0.,s); o2,_=lemma4(P,y,np.linalg.norm(Be)*E[0],E[1]/K,v2,Be/np.linalg.norm(Be),0.,0.,B@s); bad+=not(o1 and o2)
-print('6(c) case 2 with Lemma 5: pairs',n,'bad',bad)
-n=bad=0; big=[]
-while n<4000:                       # case 4: line view 1, view 2 not on a line
-    y=rng.normal(size=(4,2)); rho=np.linalg.svd(np.c_[y,np.ones(4)].T)[2][3]; f2=10**rng.uniform(-1,1)
-    if abs(rho).min()<.05: continue
-    lam=rng.uniform(.3,3,4); p=rho>0; lam[~p]*=(rho[p]@lam[p])/(-rho[~p]@lam[~p])
-    s=rng.normal(size=4); s[3]-=(rho*lam@s)/(rho[3]*lam[3]); x0=rng.normal()*np.array([0,1.]); e=np.array([1.,0]); x=x0+np.outer(s,e)
-    z=np.c_[y/f2,np.ones(4)]; a=np.linalg.lstsq(z,lam*s,rcond=None)[0]; b=np.linalg.lstsq(z,lam,rcond=None)[0]; q=b/np.linalg.norm(b)
-    c=a-(a@q)*q; r=c/np.linalg.norm(c); o=np.cross(q,r); done=False
-    for ep in np.geomspace(.3,1e-4,40):  # point m of the curve psi=0 at distance about ep in direction o
-        m=q+ep*o; m/=np.linalg.norm(m)
-        for _ in range(30):
-            psi=(a@m)*(b@m)-a@b; gr=(b@m)*a+(a@m)*b; m=m-psi*r/(gr@r); m/=np.linalg.norm(m)
-        if abs((a@m)*(b@m)-a@b)>1e-12*(1+abs(a@b)): continue
-        ap=a-(a@m)*m; bp=b-(b@m)*m
-        if (z@m).min()>0 and np.linalg.norm(ap)>np.linalg.norm(x0)*np.linalg.norm(bp)*1.01: done=True; break
-    if not done: bad+=1; n+=1; continue
-    P=z/(z@m)[:,None]; f1=np.cross(m,[1,0,0]); f1/=np.linalg.norm(f1); F=np.array([f1,np.cross(m,f1),m]); PP=P@F.T-np.array([0,0,1])
-    ok,_=lemma4(PP,x,F@ap*[1,1,0],F@bp*[1,1,0],x0,e,(a@m),(b@m),np.zeros(2)); bad+=not ok; n+=1
-print('6(c) case 4 with Lemma 5: pairs',n,'bad',bad)
+# 2. Theorem 6(c), case 1 (Lemma 5): a scene in a plane, from a matrix M that takes the rays of view 2 to the rays of view 1
+def plane_scene(z,r,lam):
+    """M z_i=lam_i r_i; n and s from the eigenvalues of M^T M; returns smallest depth factor and largest error, or None if some n.z_i<=0"""
+    M=np.linalg.lstsq(z,lam[:,None]*r,rcond=None)[0].T; mu,W=np.linalg.eigh(M.T@M); mu=mu[::-1]; W=W[:,::-1]
+    for a in (1,-1):
+        for b in (1,-1):
+            n=(a*np.sqrt(max(mu[0]-mu[1],0))*W[:,0]+b*np.sqrt(max(mu[1]-mu[2],0))*W[:,2])/np.sqrt(mu[0]-mu[2])
+            if (z@n).min()<=1e-9: continue
+            P=z/(z@n)[:,None]; sc=np.sqrt(mu[1]); q=np.linalg.svd(n[None])[2][1:]; J=M@q.T/sc; R=J@q+np.outer(np.cross(J[:,0],J[:,1]),np.cross(q[0],q[1]))
+            X=P@R.T+M@n/sc-R@n; c=(X*r).sum(1)/(r*r).sum(1); return c.min(),max(np.abs(X-c[:,None]*r).max()/np.abs(X).max(),np.abs(R@R.T-np.eye(3)).max(),abs(np.linalg.det(R)-1))
+def positive(G):
+    """lam>0 with G lam=0, or None"""
+    from scipy.optimize import linprog
+    L=linprog(np.zeros(4),A_eq=G,b_eq=np.zeros(3),bounds=[(.05,20)]*4); return L.x if L.status==0 else None
+cnt={}
+while sum(v[0] for v in cnt.values())<3000:
+    kind=('affine map','view 1 on a line','general')[rng.integers(3)]; y=rng.normal(size=(4,2)); z=np.c_[y,np.full(4,np.exp(rng.normal()))]; rho=np.linalg.svd(z.T)[2][-1]
+    if np.abs(rho).min()<.03: continue
+    if kind=='affine map': x=y@rng.normal(size=(2,2))+rng.normal(size=2)
+    elif kind=='general': x=rng.normal(size=(4,2))
+    else: e=rng.normal(size=2); x=rng.normal(size=2)+np.outer(rng.normal(size=4),e/np.linalg.norm(e))
+    lam=positive((rho[:,None]*np.c_[x,np.ones(4)]).T)
+    if lam is None: continue
+    ok=False
+    for k in range(40):                 # f_2 is fixed, f_1 grows
+        r=plane_scene(z,np.c_[x,np.full(4,1.6**k)],lam)
+        if r and r[0]>0 and r[1]<1e-6: ok=True; break
+    u=cnt.setdefault(kind,[0,0]); u[0]+=1; u[1]+=ok
+print('6(c) case 1 (pairs, scenes found):',cnt); assert all(a==b for a,b in cnt.values())
 # 3. 6(b)(i), tetrahedron: solve G(u,eps)=0 by Newton from the explicit u
 n=bad=0
 while n<3000:

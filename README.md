@@ -24,9 +24,10 @@ This takes about five minutes. `random_views.py` (about 15 minutes) and `proposi
 | `rieck_conjecture.py` | Rieck's Conjecture 1, as printed and corrected, against exact counts |
 | `theorem_4_tiles.py` | the construction in the proof of Theorem 4 |
 | `proposition_3_groups.py` | Proposition 3: groups of at most four views |
-| `theorem_6_constructions.py` | the constructions for Theorem 6(b) and 6(c), cases 2 and 4 |
-| `theorem_6c_front_top.py` | Theorem 6(c), case 1 (front view and top view); also Theorems 1(c) and 6(a) |
+| `theorem_6_constructions.py` | the constructions for Theorem 6(b) and 6(c), case 1 |
+| `theorem_6c_front_top.py` | Theorem 6(c), case 2 (front view and top view); also Theorems 1(c) and 6(a) |
 | `theorem_6c_case3.py` | Theorem 6(c), case 3 (both views on a line) |
+| `lemma_6_relation.py` | Lemma 6: the approximate relation and its inequality |
 | `proposition_4a.py` | the construction for Proposition 4(a) |
 | `examples.py` | the example in Section 5.2 (lines through the principal point): the signs, and the inequality in its proof |
 | `lemma_3_flat.py` | Lemma 3: triangles with their vertices on three rays in a plane |
