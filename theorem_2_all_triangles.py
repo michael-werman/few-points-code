@@ -1,5 +1,5 @@
 """Theorem 2 for right and obtuse triangles (A_1>=90 degrees), checked with random triangles and views.
-(a) theta_1<180-A_1 or theta_1>A_1: the table.
+(a) theta_1<180-A_1 or theta_1>A_1: 4-N viewpoints if Delta>0, 2-N if Delta<0 (one if N=3, none if N=2 and F_k<=0).
 (b) 180-A_1<=theta_1<A_1: if cos A_3 cos theta_2 >= cos A_2 cos theta_3, the number of viewpoints is the number of positive roots of the quartic."""
 import numpy as np, mpmath as mp
 mp.mp.dps=50

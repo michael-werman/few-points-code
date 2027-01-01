@@ -10,7 +10,7 @@ pip install -r requirements.txt
 sh run_all.sh
 ```
 
-This takes about two minutes. `random_views.py` (about 15 minutes) and `proposition_2_short_focal.py` (about 5 minutes) are separate.
+This takes about five minutes. `random_views.py` (about 15 minutes) and `proposition_2_short_focal.py` (about 5 minutes) are separate.
 
 ## Files
 
@@ -18,6 +18,7 @@ This takes about two minutes. `random_views.py` (about 15 minutes) and `proposit
 |---|---|
 | `grunert.py` | shared functions: Grunert's equations, viewpoints (called positions in the code), F_k, Delta |
 | `theorems_1_2_ties.py` | Theorems 1 and 2 and Lemma 2 for acute triangles with ties (Proposition 5) |
+| `rieck_all_triangles.py` | Proposition 5: the corrected conjecture of Rieck for all triangles of Theorem 2(a), with ties |
 | `theorem_2_all_triangles.py` | Theorem 2 for right and obtuse triangles, with the quartic of part (b) |
 | `quoted_numbers.py` | the numbers quoted in the paper, and Theorem 2 on random triangles |
 | `rieck_conjecture.py` | Rieck's Conjecture 1, as printed and corrected, against exact counts |

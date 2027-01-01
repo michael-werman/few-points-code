@@ -1,5 +1,5 @@
-"""Lemma 3: when can a triangle with the angles A be placed in a plane with its vertices on three given rays?
-(a) rays not in a half-plane: A_k<th_k for all k.  (b) ray j in the middle: A_j>th_j, or A_i-th_i and A_k-th_k have the same sign."""
+"""Lemma 3: a triangle with the angles A (no ties) can be placed in a plane with its vertices on three given rays
+exactly if N is not 2, or N=2 and the ray of the vertex without deficit is between the other two."""
 import numpy as np
 rng=np.random.default_rng(1)
 def place(A,ang):
@@ -16,9 +16,10 @@ for c in range(100000):
     if c%3==0:
         t=rng.dirichlet([1,1,1])*2*np.pi
         if t.max()>=np.pi: continue
-        ang=np.array([0,t[2],t[2]+t[0]]); claim=bool((A<t).all()); part='a'
+        ang=np.array([0,t[2],t[2]+t[0]]); between=-1; part='not in a half-plane'
     else:
         a,b=sorted(rng.uniform(0,np.pi,2)); j=rng.integers(3); i,k=[m for m in range(3) if m!=j]; t=np.zeros(3); t[i]=a; t[k]=b-a; t[j]=b
-        ang=np.zeros(3); ang[j]=t[k]; ang[k]=b; claim=bool(A[j]>t[j] or (A[i]-t[i])*(A[k]-t[k])>0); part='b'
+        ang=np.zeros(3); ang[j]=t[k]; ang[k]=b; between=j; part='in a half-plane'
+    N=int((t>A).sum()); claim=bool(N!=2 or int(np.argmax(t<A))==between)
     n+=1; wrong+=place(A,ang)!=claim; seen[part,claim]=seen.get((part,claim),0)+1
 print(n,'cases, wrong:',wrong,seen); assert wrong==0
