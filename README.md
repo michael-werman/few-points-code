@@ -28,7 +28,7 @@ This takes about five minutes. `random_views.py` (about 15 minutes) and `proposi
 | `theorem_6c_front_top.py` | Theorem 6(c), case 2 (front view and top view); also Theorems 1(c) and 6(a) |
 | `theorem_6c_case3.py` | Theorem 6(c), case 3 (both views on a line) |
 | `lemma_6_relation.py` | Lemma 6: the approximate relation and its inequality |
-| `proposition_4a.py` | the construction for Proposition 4(a) |
+| `proposition_4.py` | the construction for Proposition 4 |
 | `examples.py` | the example in Section 5.2 (lines through the principal point): the signs, and the inequality in its proof |
 | `lemma_3_flat.py` | Lemma 3: triangles with their vertices on three rays in a plane |
 | `exact_test.py` | the practical test after Proposition 1: do V calibrated views of three points come from a scene? Call `decide(T)` with V triples of angles in radians |
