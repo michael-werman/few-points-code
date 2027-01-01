@@ -1,5 +1,5 @@
-"""Theorem 5(c): is a very short common focal length possible? A test with straight lines only, compared with the exact test,
-and the table after the theorem (images of real scenes)."""
+"""Proposition 2(a): is a very short common focal length possible? A test with straight lines only, compared with the exact test,
+and the table after it (images of real scenes)."""
 import numpy as np
 from exact_test import decide
 def phi(x):

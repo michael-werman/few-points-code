@@ -1,4 +1,4 @@
-"""Proposition 2: minimal groups of views on lines whose signs contradict each other have at most four views."""
+"""Proposition 3: minimal groups of views on lines whose signs contradict each other have at most four views."""
 from itertools import product, combinations
 import numpy as np
 # weak orders of 4 points on a line (equal pixels allowed), up to reversal, not all equal
@@ -36,8 +36,8 @@ print('minimal contradictory groups by size, all views on a line:',largest(W))
 print('different pixels only:',largest([o for o in W if len(set(o))==4]))
 f=[(0,1,2,3),(0,2,1,3),(0,2,3,1),(0,3,2,1)]     # positions of the points 1..4 in the orders 1234, 1324, 1423, 1432
 al=lambda F: frozenset.intersection(*[frozenset(s for s in S if allowed(o,s)) for o in F])
-print('example of Proposition 2: any three consistent:',all(al(g) for g in combinations(f,3)),' all four:',bool(al(f)))
-# Proposition 2 with views that are not on a line (signs of a relation of four different points not on a line: at least three non-zero)
+print('example of Proposition 3: any three consistent:',all(al(g) for g in combinations(f,3)),' all four:',bool(al(f)))
+# Proposition 3 with views that are not on a line (signs of a relation of four different points not on a line: at least three non-zero)
 own=[frozenset([s,tuple(-x for x in s)]) for s in S if sum(x!=0 for x in s)>=3 and 1 in s and -1 in s]; own=list(set(own)); L=[A[o] for o in W if len(set(o))==4]
 import random; random.seed(1); bad=0; n=0
 for _ in range(300000):

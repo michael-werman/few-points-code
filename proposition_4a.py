@@ -1,4 +1,4 @@
-"""Proposition 3(a): the construction in Appendix B, each camera rebuilt and reprojected."""
+"""Proposition 4(a): the construction in Appendix C, each camera rebuilt and reprojected."""
 import numpy as np
 rng=np.random.default_rng(11)
 worst={}; badp=0; cnt=0
@@ -22,4 +22,4 @@ for trial in range(300):
         f=np.linalg.norm(X)/np.linalg.norm(T); im=f*q[:,:2]/q[:,2:]
         cnt+=1; badp+=q[:,2].min()<=0 or np.abs(im-np.c_[s,eta]).max()>1e-5 or np.linalg.det([X,Y,T])<=0 or abs(X@T)/np.linalg.norm(T)>1e-8
         worst[dl]=max(worst.get(dl,0),np.abs(im-np.c_[s,0*s]).max())
-print('Proposition 3: cameras',cnt,'bad',badp,'largest distance from the given image by delta',worst)
+print('Proposition 4: cameras',cnt,'bad',badp,'largest distance from the given image by delta',worst)

@@ -1,4 +1,4 @@
-"""Theorem 6: the constructions in Sections 5.3 to 5.5 (Lemma 4; scenes in a plane and tetrahedra for (b); cases 2 and 4 of (c)),
+"""Theorem 6: the constructions in Sections 5.3 to 5.5 (Lemma 5; scenes in a plane and tetrahedra for (b); cases 2 and 4 of (c)),
 every camera rebuilt from its three affine functions and tested."""
 import numpy as np
 rng=np.random.default_rng(8); E=np.eye(3)
@@ -42,7 +42,7 @@ for _ in range(20000):
     b=test(P,x,X,Y,Tp,c,square=True)
     for key,v in ((('ii','line' if on else 'no line'),a),(('i','line' if on else 'no line'),b)): u=cnt.setdefault(key,[0,0]); u[0]+=1; u[1]+=bool(v)
 print('6(b) planar scenes (cases, verified):',cnt)
-# 2. Lemma 4
+# 2. Lemma 5
 def lemma4(P,x,Sp,Tp,v,e,cS,cT,r):
     """S=Sp.P+cS, tau=Tp.P+cT on the plane z=0; t x = tau v + S e + r"""
     es=np.array([-e[1],e[0]]); mu=v@es; a,b=np.linalg.norm(Sp),np.linalg.norm(Tp); f=np.sqrt(a*a/b/b-mu*mu); R=np.array([e,es])
@@ -65,7 +65,7 @@ while n<4000:                       # case 2 of 6(c)
     e=J@s; v=al*s; h=x@s-al; g=(x-v)@e; Be=B@e; v2=B@v+w; K=2*max(np.linalg.norm(v),np.linalg.norm(v2)/np.linalg.norm(Be))+1
     P=np.c_[g/h,K/h,0*h]; n+=1
     o1,_=lemma4(P,x,E[0],E[1]/K,v,e,0.,0.,s); o2,_=lemma4(P,y,np.linalg.norm(Be)*E[0],E[1]/K,v2,Be/np.linalg.norm(Be),0.,0.,B@s); bad+=not(o1 and o2)
-print('6(c) case 2 with Lemma 4: pairs',n,'bad',bad)
+print('6(c) case 2 with Lemma 5: pairs',n,'bad',bad)
 n=bad=0; big=[]
 while n<4000:                       # case 4: line view 1, view 2 not on a line
     y=rng.normal(size=(4,2)); rho=np.linalg.svd(np.c_[y,np.ones(4)].T)[2][3]; f2=10**rng.uniform(-1,1)
@@ -84,7 +84,7 @@ while n<4000:                       # case 4: line view 1, view 2 not on a line
     if not done: bad+=1; n+=1; continue
     P=z/(z@m)[:,None]; f1=np.cross(m,[1,0,0]); f1/=np.linalg.norm(f1); F=np.array([f1,np.cross(m,f1),m]); PP=P@F.T-np.array([0,0,1])
     ok,_=lemma4(PP,x,F@ap*[1,1,0],F@bp*[1,1,0],x0,e,(a@m),(b@m),np.zeros(2)); bad+=not ok; n+=1
-print('6(c) case 4 with Lemma 4: pairs',n,'bad',bad)
+print('6(c) case 4 with Lemma 5: pairs',n,'bad',bad)
 # 3. 6(b)(i), tetrahedron: solve G(u,eps)=0 by Newton from the explicit u
 n=bad=0
 while n<3000:
