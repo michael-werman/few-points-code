@@ -1,5 +1,7 @@
-"""Rigorous checks, with interval arithmetic (mpmath.iv, 60 digits), of every explicit number that a proof or an example of the paper relies on.
-Every printed sign is certified: the whole interval has this sign."""
+"""Rigorous checks, with interval arithmetic (mpmath.iv, 60 digits), of the signs of Delta and F_k and of the numbers of roots that the proof of the
+theorem on many views, the examples for Rieck's conjecture and the examples in Appendix A rely on. Every printed sign is certified: the whole interval
+has this sign. (The regions and widths in Figure 2 are numerical and are not checked here.)"""
+if not __debug__: raise SystemExit("run without -O")
 import sympy as sp
 from mpmath import iv, mp
 iv.dps=60
@@ -24,8 +26,7 @@ def F(A,t,k):
     i,j=(k+1)%3,(k+2)%3; return iv.cos(deg(A[i]))*iv.cos(deg(t[j]))+iv.cos(deg(A[j]))*iv.cos(deg(t[i]))
 E60=(60,60,60)
 print('Proof of the theorem on many views (equilateral triangle):')
-assert sign(Delta(E60,(60,60,30)),'Delta for (60,60,30)')=='<0'
-assert sign(Delta(E60,(40,70,60)),'Delta for (40,70,60)')=='<0'
+for t in ((60,60,30),(40,70,60)): assert sign(Delta(E60,t)/iv.mpf(3)**12,f'Delta for {t}, side 1')=='<0'
 print("Examples for Rieck's conjecture (equilateral triangle):")
 assert sign(Delta(E60,(60,100,100)),'Delta for (60,100,100)')=='>0'      # so his D<0 and Item 7 holds
 assert sign(F(E60,(60,100,100),0),'F_1 for (60,100,100)')=='<0'

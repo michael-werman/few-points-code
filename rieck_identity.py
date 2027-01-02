@@ -20,3 +20,4 @@ DR=(K*K+L*L+12*H*K+9*H*H)**2-4*H*(2*K+3*H)**3
 E=sp.together(Delta+c2[0]*c2[1]**7*c2[2]*DR)
 num=sp.expand(sp.numer(E))
 print('identity holds:',num==0,' time',round(time.time()-t0,1))
+assert num==0,'identity fails'

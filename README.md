@@ -38,7 +38,7 @@ This takes about five minutes. `random_views.py` (about 15 minutes) and `short_f
 | `exact_test_check.py` | check of this test against the distance equations |
 | `short_focal_lengths.py` | Proposition 2: the line test for short focal lengths against the exact test, and the table of simulated scenes |
 | `random_views.py` | Table 3 (Section 4.1): how often random views of three points are impossible, decided with `exact_test.py` |
-| `exact_checks.py` | certified signs (interval arithmetic, 60 digits) of every explicit number used in a proof or an example: the two values of Δ in the proof of the theorem on many views, the examples for Rieck's conjecture, and the two examples of Appendix A with the number of positive roots of the quartic |
+| `exact_checks.py` | certified signs (interval arithmetic, 60 digits) of the explicit numbers used in proofs and examples of the text: the two values of Δ in the proof of the theorem on many views, the examples for Rieck's conjecture, and the two examples of Appendix A with the number of positive roots of the quartic |
 | `rieck_identity.py` | exact proof by computer algebra of Δ = −c₁²c₂¹⁴c₃²·D (about 10 minutes; not in `run_all.sh`) |
 | `make_figures.py` | Figures 2, 5 and 7 (copies are in `figures/`) |
 
