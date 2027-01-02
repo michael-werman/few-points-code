@@ -1,4 +1,4 @@
-"""Theorems 1 and 2 and Lemma 2 for acute triangles with ties (theta_k = A_k), and equation (6) for the motion of the solution at a vertex.
+"""Theorems 1 and 2 and Lemma 2 for acute triangles with ties (theta_k = A_k), and the equation for the motion of the solution at a vertex.
 A few mismatches among 30,000 cases are rounding errors of the solver near a vertex; at 40 digits they disappear."""
 import numpy as np
 from grunert import *

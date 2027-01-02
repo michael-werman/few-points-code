@@ -1,8 +1,8 @@
-"""Theorem 6(c), case 2 (front view and top view) with prescribed focal lengths, Theorem 1(c) and Theorem 6(a) on random data.
-A: Theorem 6(c), case 2, front view / top view construction, prescribed focal lengths.
-B: Theorem 6(c), case 1 for images related by an affine map, by another construction than in the paper.
+"""Theorem 7(c), case 2 (front view and top view) with prescribed focal lengths, Theorem 1(c) and Theorem 7(a) on random data.
+A: Theorem 7(c), case 2, front view / top view construction, prescribed focal lengths.
+B: Theorem 7(c), case 1 for images related by an affine map, by another construction than in the paper.
 C: Theorem 1(c), turning a position into the plane.
-D: Theorem 6(a), sign condition on random scenes.
+D: Theorem 7(a), sign condition on random scenes.
 Every camera is tested as an ordinary pinhole camera: centre, proper rotation, focal length."""
 import numpy as np
 from scipy.optimize import fsolve

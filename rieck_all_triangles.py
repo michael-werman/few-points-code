@@ -1,6 +1,6 @@
-"""Proposition 5 and the corrected conjecture of Rieck, for all triangles with theta_1<180-A_1 or theta_1>A_1 (A_1 the largest angle),
+"""Theorem 3 (when a triangle fits; the corrected conjecture of Rieck) and Proposition 6, for all triangles with theta_1<180-A_1 or theta_1>A_1 (A_1 the largest angle),
 also with one or two exact ties; 50 digits."""
-from theorem_2_all_triangles import *
+from exact_number_obtuse import *
 def exact_fit(A,t,tie):
     a=[mp.mpf(float(A[0]))*mp.pi/180,mp.mpf(float(A[1]))*mp.pi/180]; a.append(mp.pi-a[0]-a[1]); T=[mp.mpf(float(v))*mp.pi/180 for v in t]
     for k in tie: T[k]=a[k]

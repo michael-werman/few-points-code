@@ -1,4 +1,4 @@
-"""Theorem 4: the construction in its proof. For m tiles: no shape fits all views, and without tile v the shape of the proof fits all others."""
+"""Theorem 5: the construction in its proof. For m tiles: no shape fits all views, and without tile v the shape of the proof fits all others."""
 import numpy as np
 from random_views import fits
 D=np.pi/180

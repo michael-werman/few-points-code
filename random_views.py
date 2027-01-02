@@ -1,5 +1,5 @@
-"""Table in the introduction: how often are random calibrated views of three points impossible? (about 15 minutes)
-Every case is decided by Theorem 3(a) or by the test in exact_test.py."""
+"""Table 3 (Section 4.1): how often are random calibrated views of three points impossible? (about 15 minutes)
+Every case is decided by Theorem 4(a) or by the test in exact_test.py."""
 import numpy as np
 from exact_test import decide
 rng=np.random.default_rng(4); D=np.pi/180
@@ -27,7 +27,7 @@ def view(kind):
 def possible(T):
     """1: the views T come from a scene, 0: they do not, -1: undecided"""
     M=T.max(0); mu=T.min(0)
-    if mu.sum()>np.pi or min(M[0]+M[1],M[0]+M[2],M[1]+M[2])<np.pi: return 1        # Theorem 3(a)
+    if mu.sum()>np.pi or min(M[0]+M[1],M[0]+M[2],M[1]+M[2])<np.pi: return 1        # Theorem 4(a)
     return decide(T)[0]
 TRIALS=2000
 def cell(kv):                        # one entry of the table, with its own random numbers

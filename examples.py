@@ -1,4 +1,4 @@
-# The example in Section 5.2 (lines through the principal point). (1) the signs allowed by the three views; (2) the inequality in the proof
+# The example in Section 5.6 (lines through the principal point). (1) the signs that fit the three views; (2) the inequality in the proof
 import itertools, numpy as np
 from scipy.optimize import linprog
 V=np.array([[3,2,-2,-3],[-2,3,2,-3],[3,-2,2,-3.]])

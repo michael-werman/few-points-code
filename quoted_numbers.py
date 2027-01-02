@@ -1,4 +1,4 @@
-"""Numbers quoted in the paper: Delta in the proof of Theorem 4, the obtuse examples after Theorem 2, and Theorem 2 on random triangles
+"""Numbers quoted in the paper: Delta in the proof of Theorem 5, the obtuse examples after Theorem 2, and Theorem 2 on random triangles
 (the random test uses an earlier form of the table, which agrees with Theorem 2 for acute triangles and also covers some obtuse ones; the paper claims only the acute case)."""
 import numpy as np, sympy as sp
 def Delta(A, th, side1=False):

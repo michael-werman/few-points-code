@@ -1,4 +1,4 @@
-"""Proposition 4: the construction in Appendix C, each camera rebuilt and reprojected."""
+"""Proposition 5: the construction in Appendix C, each camera rebuilt and reprojected."""
 import numpy as np
 rng=np.random.default_rng(11); worst={}; bad=n=0
 for trial in range(600):
@@ -12,4 +12,4 @@ for trial in range(600):
         N=np.array([X,Y,T]); val=np.c_[z-z0-tau/(T@T)*t,P@Y,t]; f=np.linalg.norm(X)/np.linalg.norm(T)      # the values of the three affine functions at the P_i
         C=P[0]-np.linalg.solve(N,val[0]); q=(P-C)@(N/np.linalg.norm(N,axis=1)[:,None]).T; im=f*q[:,:2]/q[:,2:]
         n+=1; bad+=q[:,2].min()<=0 or np.abs(im-val[:,:2]/t[:,None]).max()>1e-5 or np.linalg.det(N)<=0; worst[dl]=max(worst.get(dl,0),np.abs(im-np.c_[s,0*s]).max())
-print('Proposition 4: cameras',n,'bad',bad,'largest distance from the given image by delta',worst); assert bad==0
+print('Proposition 5: cameras',n,'bad',bad,'largest distance from the given image by delta',worst); assert bad==0

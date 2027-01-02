@@ -1,4 +1,4 @@
-"""Proposition 2(a): is a very short common focal length possible? A test with straight lines only, compared with the exact test,
+"""Proposition 2: is a very short common focal length possible? A test with straight lines only, compared with the exact test,
 and the table after it (images of real scenes)."""
 import numpy as np
 from exact_test import decide

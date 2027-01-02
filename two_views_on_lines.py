@@ -1,4 +1,4 @@
-"""Theorem 6(c), case 3: two views with the pixels on a line in both, explicit scene."""
+"""Theorem 7(c), case 3: two views with the pixels on a line in both, explicit scene."""
 import numpy as np, time
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as Ro

@@ -1,4 +1,4 @@
-"""Theorem 6: the constructions in Sections 5.3 to 5.5 (scenes in a plane and tetrahedra for (b); case 1 of (c) with Lemma 5),
+"""Theorem 7: the constructions in Sections 5.2 to 5.4 (scenes in a plane and tetrahedra for (b); case 1 of (c) with Lemma 5),
 every camera rebuilt from its three affine functions and tested."""
 import numpy as np
 rng=np.random.default_rng(8); E=np.eye(3)
@@ -14,7 +14,7 @@ def test(P,x,X,Y,T,c,square=False,pp=None):
     if pp is not None: ok&=np.abs(p-pp).max()<1e-7*(1+np.abs(x).max())
     return ok
 def planefun(P2,val): return np.linalg.lstsq(np.c_[P2,np.ones(4)],val,rcond=None)[0]
-# 1. Theorem 6(b), planar scene
+# 1. Theorem 7(b), planar scene
 cnt={}; 
 for _ in range(20000):
     k=rng.integers(4); sg=np.array([[1,1,-1,-1],[1,1,1,-1],[1,-1,1,0],[1,1,-1,0]][k]); 
@@ -42,7 +42,7 @@ for _ in range(20000):
     b=test(P,x,X,Y,Tp,c,square=True)
     for key,v in ((('ii','line' if on else 'no line'),a),(('i','line' if on else 'no line'),b)): u=cnt.setdefault(key,[0,0]); u[0]+=1; u[1]+=bool(v)
 print('6(b) planar scenes (cases, verified):',cnt)
-# 2. Theorem 6(c), case 1 (Lemma 5): a scene in a plane, from a matrix M that takes the rays of view 2 to the rays of view 1
+# 2. Theorem 7(c), case 1 (Lemma 5): a scene in a plane, from a matrix M that takes the rays of view 2 to the rays of view 1
 def plane_scene(z,r,lam):
     """M z_i=lam_i r_i; n and s from the eigenvalues of M^T M; returns smallest depth factor and largest error, or None if some n.z_i<=0"""
     M=np.linalg.lstsq(z,lam[:,None]*r,rcond=None)[0].T; mu,W=np.linalg.eigh(M.T@M); mu=mu[::-1]; W=W[:,::-1]
